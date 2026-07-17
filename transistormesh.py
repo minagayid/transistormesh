@@ -1,9 +1,5 @@
 # ponytail: minimal working prototype — just enough to validate spec
 
-import os
-import struct
-from typing import Dict, Tuple
-
 META_CODES = {
     0x1: "english",
     0x2: "arabic",
@@ -23,7 +19,7 @@ class CellCube:
     def __init__(self, size: int = 16):
         self.size = size
         self.meta_plane = 0
-        self.cells: Dict[Tuple[int, int, int], int] = {}
+        self.cells: dict = {}
 
     def index(self, x: int, y: int, z: int) -> int:
         return (x + y * self.size + z * self.size * self.size)
@@ -55,7 +51,7 @@ class CellCube:
         return (self.size * self.size * data_planes) // 8
 
     def store(self, data: bytes, lang: int = 0x3) -> None:
-        if len(data) > self.capacity_bytes() - 2:
+        if len(data) >= self.capacity_bytes() - 2:
             raise ValueError("payload leaves no room for length prefix")
 
         self._write_u16(len(data))

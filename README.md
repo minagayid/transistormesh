@@ -12,15 +12,7 @@ file | role
 --- | ---
 `transistormesh.py` | minimal runnable cube (read, write, metadata tagging)
 `mesh_source/mesh_core.py` | preserved original implementation for comparison
-`requirements.txt` | numpy + Pillow
-
-## Run
-
-```bash
-git clone https://github.com/minagayid/transistormesh.git
-cd transistormesh
-python transistormesh.py
-```
+[`requirements.txt` | runtime deps: numpy + Pillow](requirements.txt)
 
 Demo writes `b"Mesh"` with `image` metadata tag into a fresh cube and reads it back.
 
