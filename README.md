@@ -1,21 +1,78 @@
 # TransistorMesh
 
-![visualization](https://v3b.fal.media/files/b/0aa0295d/5KZ_amR3ERb5BmqASt-2V_iPkM0QGq.png)
+TransistorMesh is a dependency-free software emulator for a self-describing 3D
+logic-memory fabric. It models bit-addressable cube cells, a metadata plane,
+local Boolean operations, deterministic serialization, and corruption checks.
 
-**3D logic-memory fabric with self-describing cubes.**
+This is a research and education runtime. It is not a transistor layout, a
+fabrication recipe, a semiconductor process, or evidence of physical energy or
+speed gains.
 
-- 16³ cubes with metadata plane (Z0) + data planes (Z1–Z15)
-- each cell stores 1 bit; metadata tags stored as 4-bit codes in the metadata plane
-- implemented as a Python software prototype
+## Quick start
 
-file | role
---- | ---
-`transistormesh.py` | minimal runnable cube (read, write, metadata tagging)
-`mesh_source/mesh_core.py` | preserved original implementation for comparison
-[`requirements.txt` | runtime deps: numpy + Pillow](requirements.txt)
+Requirements: Python 3.10 or newer. No package installation is required.
 
-Demo writes `b"Mesh"` with `image` metadata tag into a fresh cube and reads it back.
+```text
+python -m unittest -v test_transistormesh.py
+python transistormesh.py
+python benchmark_transistormesh.py
+```
 
-## Notes
+The default cube is 16³ cells. Its first plane stores an 8-byte header; the
+remaining planes store a length-prefixed payload. The default cube stores up to
+480 payload bytes.
 
-- prefix is 2 bytes (16 bits) for lengths up to `CAPACITY-2`; if you want >32K per cube, expand to `u32` (`_write_u32`, `_read_u32`).
+## Core API
+
+```python
+from transistormesh import MeshCube
+
+left = MeshCube(size=16)
+right = MeshCube(size=16)
+left.store(b"\x0f\xf0", metadata_code=0x3)
+right.store(b"\xf0\x0f", metadata_code=0x3)
+
+result = left.compute("xor", right)
+assert result.load() == b"\xff\xff"
+serialized = result.to_bytes()
+restored = MeshCube.from_bytes(serialized)
+assert restored.load() == result.load()
+```
+
+`CellCube` remains available as a compatibility alias for the original
+prototype. `write_byte()` and `read_byte()` retain their historical names but
+operate on single-bit cells.
+
+## Design
+
+The fabric is a finite-state spatial operator. For cell coordinates
+`(x, y, z)`, the linear address is:
+
+```text
+index(x, y, z) = x + size*y + size²*z
+```
+
+Payload operations are local and deterministic:
+
+```text
+F(next) = operation(F(left), F(right))
+```
+
+Each computed result carries an operation record with the operation name,
+operand payload hashes, result hash, and deterministic replay status. The hashes
+provide an audit trail; they are not a proof of hardware behavior.
+
+See [DESIGN.md](DESIGN.md) for the formal contract, validation matrix, novelty
+boundary, and roadmap.
+
+## Safety and scope
+
+- The implementation never accesses hardware, GPIO, USB devices, networks, or
+  fabrication tools.
+- Payloads are byte data; metadata codes are application labels, not a type-safe
+  programming language.
+- The CRC16-derived header check is intended to detect accidental corruption,
+  while the SHA-256 payload hash provides stronger audit identity. Neither is a
+  security boundary without authenticated transport and key management.
+- Physical 3D transistor, memristor, thermal, yield, and energy claims require
+  separate device-level experiments.
