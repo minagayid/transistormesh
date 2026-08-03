@@ -1,2 +1,2 @@
-numpy; python_version >= '3.11'
-Pillow; python_version >= '3.11'
+# TransistorMesh has no runtime dependencies.
+# The standard-library implementation runs on Python 3.10+.
