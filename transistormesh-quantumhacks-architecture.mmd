@@ -1,0 +1,21 @@
+flowchart LR
+    I[Input payloads<br/>seed + metadata] --> F[Self-describing 3D bit fabric]
+    F --> M[Metadata plane<br/>cell coordinates + operation record]
+    F --> B[Local Boolean operations]
+    F --> Q[Quantum-inspired layer]
+    B --> S[Deterministic serialization]
+    Q --> X[quantum_mix<br/>reproducible phase mask]
+    Q --> H[measure<br/>seeded histogram]
+    S --> C[Corruption detection]
+    M --> R[Replayable audit record]
+    X --> R
+    H --> R
+    C --> R
+    R --> O[Inspectable output<br/>same seed, same result]
+
+    classDef input fill:#e8f5a8,stroke:#173d3a,color:#173d3a,stroke-width:2px;
+    classDef core fill:#0e2926,stroke:#d9fa52,color:#ffffff,stroke-width:2px;
+    classDef output fill:#d9fa52,stroke:#173d3a,color:#173d3a,stroke-width:2px;
+    class I input;
+    class F,M,B,Q,S,X,H,C,R core;
+    class O output;
