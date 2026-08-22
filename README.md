@@ -22,6 +22,22 @@ The default cube is 16³ cells. Its first plane stores an 8-byte header; the
 remaining planes store a length-prefixed payload. The default cube stores up to
 480 payload bytes.
 
+## Verified software evidence
+
+The checks below are **software-only evidence from the repository**, not claims
+about transistor performance, quantum hardware, energy efficiency, or physical
+fabrication. On the current clean Python run recorded on August 22, 2026, the
+root-level `unittest` suite completed **9 tests** successfully. The included
+benchmark performed 2,000 XOR operations on 256-byte payloads in 0.091198
+seconds, or 21,930.38 operations per second. Timing is machine-dependent and
+is included only to make the executable workload concrete.
+
+The rendered evidence card and its source are available in this repository:
+
+- `transistormesh-quantumhacks-evidence-card.png`
+- `make_evidence_card.py`
+- `benchmark_transistormesh.py`
+
 ## Core API
 
 ```python
