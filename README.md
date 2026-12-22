@@ -1,5 +1,7 @@
 # TransistorMesh
 
+[Run the emulator](#quick-start) · [Review the tests](#verified-software-evidence) · [Check simulation limits](#safety-and-scope)
+
 TransistorMesh is a dependency-free software emulator for a self-describing 3D
 logic-memory fabric. It models bit-addressable cube cells, a metadata plane,
 local Boolean operations, deterministic serialization, and corruption checks.
