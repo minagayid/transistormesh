@@ -10,6 +10,10 @@ This is a research and education runtime. It is not a transistor layout, a
 fabrication recipe, a semiconductor process, or evidence of physical energy or
 speed gains.
 
+![TransistorMesh quick reference showing how to inspect the memory layout](docs/previews/quick-reference.jpg)
+
+*Quick reference · Save [the interactive guide](docs/previews/guide.html) and open it locally to copy the example. Follow the setup steps below first.*
+
 ## Read the storage layout
 
 ```mermaid
