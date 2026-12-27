@@ -10,6 +10,18 @@ This is a research and education runtime. It is not a transistor layout, a
 fabrication recipe, a semiconductor process, or evidence of physical energy or
 speed gains.
 
+## Read the storage layout
+
+```mermaid
+flowchart LR
+    A["16 × 16 × 16 cube"] --> B["First plane"] --> C["8-byte header"]
+    A --> D["15 payload planes"] --> E["480 bytes"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Run `python transistormesh.py` after the tests. A 16³ cube holds 512 bytes of bits. Reserving one 32-byte plane leaves 480 bytes for the payload region. Keep simulation times separate from hardware claims.
+
 ## Quick start
 
 Requirements: Python 3.10 or newer. No package installation is required.
